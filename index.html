@@ -308,6 +308,23 @@
       color: var(--text-1);
       font-size: 13px;
     }
+
+    .demo-notice {
+      max-width: 720px;
+      margin: 0 auto 8px;
+      padding: 12px 18px;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-1);
+      background: rgba(167, 139, 250, 0.08);
+      border: 1px solid rgba(167, 139, 250, 0.25);
+      border-radius: 12px;
+    }
+
+    .demo-notice strong {
+      color: var(--text-0);
+    }
   </style>
 </head>
 
@@ -319,6 +336,9 @@
   </header>
 
   <main>
+    <p class="demo-notice">
+      <strong>Demo only</strong> — this is a static showcase of the 3D models, NOT THE FULL APPLICATION.<br>It runs WITHOUT THE PHP/SQLITE BACKEND that powers the actual project.
+    </p>
     <div class="grid">
       <section class="card">
         <div class="viewer-wrap">
