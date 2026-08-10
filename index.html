@@ -434,6 +434,65 @@
         });
       }
 
+      // Android Chrome keeps sending touchmove events a little after a
+      // multi-touch (pinch) gesture drops back to one finger (or zero).
+      // X3DOM's EXAMINE navigation reuses the previous gesture's last
+      // known touch distance/position as the baseline for the next one,
+      // so that stale value gets compared against the new finger and is
+      // read as a huge, instantaneous zoom change. The camera then keeps
+      // "expanding" and only a full reload (which re-creates the runtime
+      // and its internal state) clears it. Resetting the navigation's
+      // internal examine-mode state whenever the touch count changes
+      // forces X3DOM to re-baseline against the current finger(s)
+      // instead of stale ones, and a sanity check on the view matrix
+      // recovers the camera automatically if it ever does blow up.
+      function attachTouchZoomSafety(x3dEl) {
+        if (!x3dEl || x3dEl._touchZoomSafetyAttached) return;
+        x3dEl._touchZoomSafetyAttached = true;
+
+        function resetExamineState() {
+          var runtime = x3dEl.runtime;
+          if (runtime && typeof runtime.resetExamin === 'function') {
+            try { runtime.resetExamin(); } catch (err) { /* runtime not ready yet */ }
+          }
+        }
+
+        function isFiniteMatrix(m) {
+          if (!m) return true;
+          var values = (m.toGL && m.toGL()) || m._data || m;
+          if (!values || typeof values.length !== 'number') return true;
+          for (var i = 0; i < values.length; i++) {
+            if (!isFinite(values[i])) return false;
+          }
+          return true;
+        }
+
+        function checkForRunawayZoom() {
+          var runtime = x3dEl.runtime;
+          if (!runtime || typeof runtime.viewMatrix !== 'function') return;
+          try {
+            if (!isFiniteMatrix(runtime.viewMatrix())) {
+              runtime.resetView();
+            }
+          } catch (err) { /* ignore, nothing we can recover from here */ }
+        }
+
+        // Any change in the number of active touches (finger lifted or
+        // added mid-gesture) re-baselines the navigation instead of
+        // letting it carry over stale coordinates into the next move.
+        x3dEl.addEventListener('touchstart', resetExamineState, { capture: true, passive: true });
+        x3dEl.addEventListener('touchend', function (e) {
+          resetExamineState();
+          checkForRunawayZoom();
+        }, { capture: true, passive: true });
+        x3dEl.addEventListener('touchcancel', function () {
+          resetExamineState();
+          checkForRunawayZoom();
+        }, { capture: true, passive: true });
+      }
+
+      document.querySelectorAll('.grid .viewer-wrap x3d').forEach(attachTouchZoomSafety);
+
       function openModal(url, name) {
         titleEl.textContent = name;
         viewerContainer.innerHTML =
@@ -450,6 +509,7 @@
         if (window.x3dom && typeof x3dom.reload === 'function') {
           x3dom.reload();
         }
+        attachTouchZoomSafety(viewerContainer.querySelector('x3d'));
       }
 
       function closeModal() {
