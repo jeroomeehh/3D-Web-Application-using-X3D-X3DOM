@@ -4,7 +4,7 @@ A web-based interactive 3D product viewer built for a Mobile Web 3D Applications
 
 ## Live Demo
 
-🔗 **[View the 3D models demo on GitHub Pages](https://jeroomeehh.github.io/3D-Web-Application-using-X3D-X3DOM/Demo/)**
+🔗 **[View the 3D models demo on GitHub Pages](https://jeroomeehh.github.io/3D-Web-Application-using-X3D-X3DOM/)**
 
 The demo (see the [`Demo/`](Demo/) folder) is a standalone, static showcase of the X3D/X3DOM product models — Coca-Cola, Sprite, and Fanta — with interactive camera controls, letting you explore the 3D rendering without needing the full PHP/SQLite backend running.
 
