@@ -1,4 +1,4 @@
-# 3D App Codebase — Coca-Cola Product Showcase
+# 3D Web Application - Coca-Cola Product Showcase
 
 A web-based interactive 3D product viewer built for a Mobile Web 3D Applications module. The app displays X3D models of Coca-Cola, Sprite, and Fanta with camera controls, texture/lighting toggles, and animations, alongside a dynamic image gallery and video content.
 
