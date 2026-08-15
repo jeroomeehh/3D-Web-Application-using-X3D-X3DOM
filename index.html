@@ -137,7 +137,7 @@
     .expand-btn {
       position: absolute;
       top: 12px;
-      right: 12px;
+      left: 12px;
       z-index: 5;
       display: inline-flex;
       align-items: center;
@@ -312,18 +312,64 @@
     .demo-notice {
       max-width: 720px;
       margin: 0 auto 8px;
-      padding: 12px 18px;
+      padding: 18px 22px;
       text-align: center;
       font-size: 13px;
-      line-height: 1.5;
+      line-height: 1.6;
       color: var(--text-1);
       background: rgba(167, 139, 250, 0.08);
       border: 1px solid rgba(167, 139, 250, 0.25);
-      border-radius: 12px;
+      border-radius: 14px;
     }
 
-    .demo-notice strong {
+    .demo-notice .demo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      background: rgba(167, 139, 250, 0.15);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .demo-notice p {
+      margin: 0;
+      color: var(--text-1);
+    }
+
+    .demo-notice .repo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 600;
       color: var(--text-0);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 8px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .demo-notice .repo-link:hover {
+      background: rgba(110, 231, 255, 0.15);
+      border-color: rgba(110, 231, 255, 0.4);
+      transform: scale(1.03);
+    }
+
+    .demo-notice .repo-link svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+      flex-shrink: 0;
     }
   </style>
 </head>
@@ -336,48 +382,15 @@
   </header>
 
   <main>
-    <p class="demo-notice">
-      <strong>Demo only</strong> — this is a static showcase of the 3D models, NOT THE FULL APPLICATION.<br>It runs WITHOUT THE PHP/SQLITE BACKEND that powers the actual project.
-    </p>
+    <div class="demo-notice">
+      <span class="demo-badge">Demo only</span>
+      <p>This is a static showcase of the 3D models, NOT THE FULL APPLICATION.<br>It runs WITHOUT THE PHP/SQLITE BACKEND that powers the actual project.</p>
+      <a class="repo-link" href="https://github.com/jeroomeehh/3D-Web-Application-using-X3D-X3DOM" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18.91-.26 1.89-.38 2.86-.38.97 0 1.95.13 2.86.38 2.18-1.48 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.15 0 1.56-.01 2.81-.01 3.19 0 .31.21.66.79.55C20.71 21.39 24 17.08 24 12c0-6.27-5.23-11.5-12-11.5Z"/></svg>
+        Find the full project on GitHub
+      </a>
+    </div>
     <div class="grid">
-      <section class="card">
-        <div class="viewer-wrap">
-          <button class="expand-btn" type="button" data-model="./assets/coke.x3d" data-name="Coca-Cola Bottle">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
-            Expand
-          </button>
-          <x3d>
-            <scene doPickPass="false">
-              <inline url="./assets/coke.x3d"></inline>
-            </scene>
-          </x3d>
-        </div>
-        <div class="card-body">
-          <h2>Coca-Cola Bottle</h2>
-          <p>Classic contour glass bottle model with full material and texture detail.</p>
-          <span class="tag">coke.x3d</span>
-        </div>
-      </section>
-
-      <section class="card">
-        <div class="viewer-wrap">
-          <button class="expand-btn" type="button" data-model="./assets/fanta.x3d" data-name="Fanta Bottle">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
-            Expand
-          </button>
-          <x3d>
-            <scene doPickPass="false">
-              <inline url="./assets/fanta.x3d"></inline>
-            </scene>
-          </x3d>
-        </div>
-        <div class="card-body">
-          <h2>Fanta Bottle</h2>
-          <p>Vibrant orange soda bottle, converted from a Wavefront/VRML source model.</p>
-          <span class="tag">fanta.x3d</span>
-        </div>
-      </section>
-
       <section class="card">
         <div class="viewer-wrap">
           <button class="expand-btn" type="button" data-model="./assets/sprite.x3d" data-name="Sprite Bottle">
@@ -392,8 +405,47 @@
         </div>
         <div class="card-body">
           <h2>Sprite Bottle</h2>
-          <p>Lemon-lime soda bottle model with animated sprite texture details.</p>
+          <p>Lemon-lime soda bottle, a complicated 3D model with sophisticated animations.</p>
           <span class="tag">sprite.x3d</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="viewer-wrap">
+          <button class="expand-btn" type="button" data-model="./assets/coke.x3d" data-name="Coca-Cola Can">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+            Expand
+          </button>
+          <x3d>
+            <scene doPickPass="false">
+              <viewpoint description="CardView" position="0 0 3600" orientation="0 0 -1 -0.007317" fieldOfView="0.5274" bind="true"></viewpoint>
+              <inline url="./assets/coke.x3d"></inline>
+            </scene>
+          </x3d>
+        </div>
+        <div class="card-body">
+          <h2>Coca-Cola Can</h2>
+          <p>Classic Coca-Cola aluminum beverage can with fully modelled material and texture details.</p>
+          <span class="tag">coke.x3d</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="viewer-wrap">
+          <button class="expand-btn" type="button" data-model="./assets/fanta.x3d" data-name="Fanta Orange Can">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+            Expand
+          </button>
+          <x3d>
+            <scene doPickPass="false">
+              <inline url="./assets/fanta.x3d"></inline>
+            </scene>
+          </x3d>
+        </div>
+        <div class="card-body">
+          <h2>Fanta Orange Can</h2>
+          <p>Vibrant orange Fanta soda can converted from a Wavefront/VRML source model.</p>
+          <span class="tag">fanta.x3d</span>
         </div>
       </section>
     </div>
